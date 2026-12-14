@@ -1,5 +1,7 @@
 # Bonamûr - Historias de Amor | Sitio Web
 
+🍦 Paletas artesanales con historias de amor
+
 Estructura completa para la web de **Bonamûr** basada en el diseño de inicio (*"Convertimos postres en paleta"*).
 
 ---
