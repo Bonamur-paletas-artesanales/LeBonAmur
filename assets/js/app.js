@@ -5,6 +5,17 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ============================================
+  // 0. Eliminar .html de la URL en GitHub Pages
+  // ============================================
+  if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+    const url = window.location.href;
+    if (url.endsWith('.html')) {
+      const cleanUrl = url.slice(0, -5);
+      window.history.replaceState({}, '', cleanUrl);
+    }
+  }
+
+  // ============================================
   // 1. Header y Menú Móvil
   // ============================================
   const mobileToggle = document.getElementById('mobileToggle');
