@@ -5,9 +5,24 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ============================================
-  // 0. Eliminar .html de la URL en GitHub Pages
+  // 0. Reescribir enlaces según entorno (local vs GitHub Pages)
   // ============================================
-  if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+  if (isLocal) {
+    // En local: convertir /quienes-somos a quienes-somos.html
+    document.querySelectorAll('a[href^="/"]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === '/') {
+        link.setAttribute('href', 'index.html');
+      } else if (href.startsWith('/#')) {
+        link.setAttribute('href', 'index.html' + href.slice(1));
+      } else {
+        link.setAttribute('href', href.slice(1) + '.html');
+      }
+    });
+  } else {
+    // En GitHub Pages: eliminar .html de la URL visual
     const url = window.location.href;
     if (url.endsWith('.html')) {
       const cleanUrl = url.slice(0, -5);
