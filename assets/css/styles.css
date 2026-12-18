@@ -1323,3 +1323,345 @@ ul {
     height: 380px;
   }
 }
+
+
+/* ========================================================
+   10. MEJORAS: ANIMACIONES DE SCROLL (REVEAL)
+   ======================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-bg-media,
+  .hero-doodle,
+  .scroll-wheel {
+    animation: none !important;
+  }
+}
+
+
+/* ========================================================
+   11. HERO: ZOOM SUTIL, DOODLES FLOTANTES E INDICADOR
+   ======================================================== */
+.hero-bg-media {
+  animation: heroKenburns 24s ease-in-out infinite alternate;
+}
+
+@keyframes heroKenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero-doodle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.doodle-heart { width: 54px; top: 18%; right: 12%; animation: floaty 6s ease-in-out infinite; }
+.doodle-star { width: 46px; bottom: 24%; right: 26%; animation: floaty 7s ease-in-out 1s infinite; }
+.doodle-flower { width: 60px; top: 30%; left: 4%; animation: floaty 8s ease-in-out 0.5s infinite; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(5deg); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.scroll-mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 8px;
+  border-radius: 3px;
+  background-color: #FFFFFF;
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.scroll-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+/* ========================================================
+   12. SECCIÓN: NUESTROS SABORES
+   ======================================================== */
+.sabores-section {
+  width: 100%;
+  background-color: var(--color-sec2-bg);
+  padding: 70px 0 80px;
+}
+
+.sabores-container {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.sabores-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.sabores-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-nav-text);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.sabores-subtitle {
+  font-size: 1rem;
+  color: #666666;
+}
+
+.sabores-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+}
+
+.sabor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 14px;
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sabor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(142, 44, 76, 0.12);
+}
+
+.sabor-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  box-shadow: inset -8px -10px 20px rgba(0, 0, 0, 0.08), 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s ease;
+}
+
+.sabor-card:hover .sabor-circle {
+  transform: scale(1.06);
+}
+
+.sabor-name {
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-nav-text);
+  margin-bottom: 6px;
+}
+
+.sabor-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #666666;
+}
+
+@media (max-width: 960px) {
+  .sabores-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sabores-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .sabor-circle {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+
+/* ========================================================
+   13. SECCIÓN: EVENTOS
+   ======================================================== */
+.eventos-section {
+  width: 100%;
+  background-color: var(--color-hero-bg);
+  padding: 75px 0;
+  text-align: center;
+}
+
+.eventos-container {
+  width: 90%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.eventos-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-headline);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.eventos-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4a3a40;
+  margin-bottom: 30px;
+}
+
+.eventos-section .btn-ver-sabores {
+  border-color: var(--color-headline);
+}
+
+
+/* ========================================================
+   14. FOOTER
+   ======================================================== */
+.footer {
+  position: relative;
+  width: 100%;
+  background-color: #2B1B21;
+  color: #EADDE1;
+  padding: 55px 0 45px;
+  overflow: hidden;
+}
+
+.footer-inner {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  height: 58px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 30px;
+}
+
+.footer-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #EADDE1;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.footer-link:hover {
+  opacity: 1;
+  color: #BCE6D2;
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: #B9A6AC;
+  margin-top: 6px;
+}
+
+.footer-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.footer-doodle {
+  position: absolute;
+  opacity: 0.12;
+}
+
+.doodle-1 { width: 90px; top: 12%; left: 6%; }
+.doodle-2 { width: 70px; bottom: 14%; right: 8%; }
+.doodle-3 { width: 100px; top: 8%; right: 18%; }
+
+
+/* ========================================================
+   15. ALIADO: MINIATURA DE LOGO
+   ======================================================== */
+.aliado-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #FAF4F6;
+  border: 1px solid rgba(120, 56, 74, 0.15);
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+@media (max-width: 860px) {
+  .aliado-avatar {
+    width: 52px;
+    height: 52px;
+  }
+}

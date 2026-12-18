@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bonamûr - Historias de Amor | Convertimos Postres en Paleta</title>
+  <meta name="description" content="Bonamûr convierte postres en paletas artesanales. Paletas de paleta con historia, hechas a mano en Bogotá. Descubre nuestros sabores, puntos de venta y aliados.">
+  <meta name="theme-color" content="#8E2C4C">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <meta property="og:title" content="Bonamûr - Convertimos Postres en Paleta">
+  <meta property="og:description" content="Paletas artesanales hechas a mano. Descubre la historia, los sabores y dónde encontrarnos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bonamur.co/">
+  <meta property="og:image" content="https://bonamur.co/assets/images/VIDEOIMG.webp">
   
   <!-- Tipografías: Fredoka y Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,8 +78,13 @@
   <main class="hero-section">
     <!-- Imagen VIDEOIMG.png de fondo limpia -->
     <div class="hero-bg-layer">
-      <img src="assets/images/VIDEOIMG.png" alt="Paletas artesanales Bonamûr" class="hero-bg-media" id="heroMedia">
+      <img src="assets/images/VIDEOIMG.webp" alt="Paletas artesanales Bonamûr" class="hero-bg-media" id="heroMedia" fetchpriority="high">
     </div>
+
+    <!-- Doodles flotantes decorativos -->
+    <img src="assets/images/decoraciones/doodle-heart.png" alt="" class="hero-doodle doodle-heart" aria-hidden="true">
+    <img src="assets/images/decoraciones/doodle-star.png" alt="" class="hero-doodle doodle-star" aria-hidden="true">
+    <img src="assets/images/decoraciones/doodle-flower.png" alt="" class="hero-doodle doodle-flower" aria-hidden="true">
 
     <!-- Textos y botón 'Conócenos' sobrepuestos -->
     <div class="hero-content-layer">
@@ -80,8 +93,15 @@
           CONVERTIMOS POSTRES<br>
           EN PALETA
         </h1>
+        <p class="hero-subtitle">Paletas artesanales hechas a mano, con historia y sabor</p>
         <a href="/quienes-somos" class="btn btn-pill btn-hero">Conócenos</a>
       </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span class="scroll-text">Desliza</span>
     </div>
   </main>
 
@@ -168,6 +188,88 @@
     </div>
 
   </section>
+
+
+  <!-- ========================================================
+       3. SECCIÓN: SABORES (DESTINO DEL BOTÓN 'VER TODOS LOS SABORES')
+       ======================================================== -->
+  <section class="sabores-section" id="sabores">
+    <div class="sabores-container">
+
+      <div class="sabores-header reveal">
+        <h2 class="sabores-title">NUESTROS SABORES</h2>
+        <p class="sabores-subtitle">Paletas artesanales hechas a mano, una por una</p>
+      </div>
+
+      <div class="sabores-grid">
+        <article class="sabor-card reveal">
+          <div class="sabor-circle circle-menta"></div>
+          <h3 class="sabor-name">Selva Negra</h3>
+          <p class="sabor-desc">Chocolate, cerezas y un toque de crema</p>
+        </article>
+        <article class="sabor-card reveal">
+          <div class="sabor-circle circle-vino"></div>
+          <h3 class="sabor-name">Queso</h3>
+          <p class="sabor-desc">El clásico que nunca falla</p>
+        </article>
+        <article class="sabor-card reveal">
+          <div class="sabor-circle circle-rosa"></div>
+          <h3 class="sabor-name">Piña</h3>
+          <p class="sabor-desc">Fresca, tropical y con personalidad</p>
+        </article>
+        <article class="sabor-card reveal">
+          <div class="sabor-circle circle-menta"></div>
+          <h3 class="sabor-name">Frutos Rojos</h3>
+          <p class="sabor-desc">Frambuesa, mora y fresas silvestres</p>
+        </article>
+        <article class="sabor-card reveal">
+          <div class="sabor-circle circle-vino"></div>
+          <h3 class="sabor-name">Lulada</h3>
+          <p class="sabor-desc">El sabor insignia de la casa</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       4. SECCIÓN: EVENTOS
+       ======================================================== -->
+  <section class="eventos-section" id="eventos">
+    <div class="eventos-container reveal">
+      <h2 class="eventos-title">EVENTOS</h2>
+      <p class="eventos-text">
+        Acompáñanos en ferias gastronómicas, mercados y eventos especiales.
+        Pronto publicaremos nuestro calendario de próximas fechas.
+      </p>
+      <a href="/encuentranos" class="btn-ver-sabores">Conoce dónde encontrarnos</a>
+    </div>
+  </section>
+
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="/" class="footer-logo-link" aria-label="Bonamûr Inicio">
+        <img src="assets/images/logo.png" alt="Bonamûr - Historias de Amor" class="footer-logo">
+      </a>
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <a href="/" class="footer-link">Inicio</a>
+        <a href="/quienes-somos" class="footer-link">Conócenos</a>
+        <a href="/encuentranos" class="footer-link">Encuéntranos</a>
+        <a href="#eventos" class="footer-link">Eventos</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="footerYear"></span> Bonamûr &middot; Historias de Amor &middot; Bogotá, Colombia</p>
+    </div>
+    <div class="footer-doodles" aria-hidden="true">
+      <img src="assets/images/decoraciones/doodle-heart.png" alt="" class="footer-doodle doodle-1">
+      <img src="assets/images/decoraciones/doodle-star.png" alt="" class="footer-doodle doodle-2">
+      <img src="assets/images/decoraciones/doodle-flower.png" alt="" class="footer-doodle doodle-3">
+    </div>
+  </footer>
 
   <!-- Script interactivo con carrusel infinito bidireccional -->
   <script src="assets/js/app.js"></script>

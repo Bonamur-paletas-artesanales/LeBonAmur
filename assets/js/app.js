@@ -31,7 +31,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================================
-  // 1. Header y Menú Móvil
+  // 1. Animaciones de scroll (reveal) y año del footer
+  // ============================================
+  // Marca elementos clave para animación de aparición
+  const revealSelectors = [
+    '.section-top-title', '.carousel-wrapper', '.top-btn-wrapper',
+    '.about-text-box', '.jimena-container', '.espectador-header',
+    '.espectador-grid', '.ruta-content', '.ruta-map-column',
+    '.aliados-header', '.aliados-maps-grid', '.familia-content-wrapper',
+    '.familia-photo-box', '.footer-inner', '.sabores-header',
+    '.sabores-grid', '.eventos-container'
+  ];
+
+  revealSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => el.classList.add('reveal'));
+  });
+
+  // Stagger suave en tarjetas de la cuadrícula de aliados
+  document.querySelectorAll('.aliado-map-card').forEach((card, i) => {
+    card.style.setProperty('--reveal-delay', `${(i % 2) * 0.12}s`);
+  });
+
+  document.querySelectorAll('.sabor-card').forEach((card, i) => {
+    card.style.setProperty('--reveal-delay', `${i * 0.08}s`);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+
+  // Año automático en el footer
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+  }
+
+  // ============================================
+  // 2. Header y Menú Móvil
   // ============================================
   const mobileToggle = document.getElementById('mobileToggle');
   const mobileMenu = document.getElementById('mobileMenu');
